@@ -10,7 +10,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}.mark{width:34px;height:34px}.wm{height:26px;width:auto}
 .tools{display:flex;gap:8px}.chip{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 13px inherit;cursor:pointer}.chip .ic{width:18px;height:18px}
 :root[data-theme=dark] .sun,:root[data-theme=light] .moon{display:none}.chip span{display:inline-flex}
-.hero{position:relative;overflow:hidden;padding:56px 0 40px}
+.hero{position:relative;overflow-x:clip;overflow-y:visible;padding:56px 0 40px}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70%;height:90%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 34%,transparent),transparent);pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
 .eyebrow{color:var(--accent);font-weight:700;margin:0 0 8px}
