@@ -1,6 +1,5 @@
-/* ta2sema intro. Loaded only when the intro is due (once per browser tab session). Click, tap or Esc skips it. Not run with reduced motion. */
-(function(){
-var d=document.documentElement;if(d.dataset.t2intro!=='1')return;
+/* ta2sema intro. The homepage owns playback, dismissal and the time limit. */
+export function playIntro(stageElement, onFinish) {
 const WHITE = '#FFFFFF'
 const T = 2.6, COURT_H = 360, PITCH_H = 278, Y0 = 20 + (COURT_H - PITCH_H) / 2
 const sq = PITCH_H / COURT_H
@@ -17,7 +16,7 @@ const io3 = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const io5 = (t) => (t < 0.5 ? 16 * Math.pow(t, 5) : 1 - Math.pow(-2 * t + 2, 5) / 2)
 const back = (t) => { const s = 1.7; t -= 1; return t * t * ((s + 1) * t + s) + 1 }
 const seg = (t, from, dur, ease = (x) => x) => ease(c01((t - from) / dur))
-const HOLD_END = 4800, FADE = 350
+const HOLD_END = 4800, FADE = 230, PLAYBACK_RATE = 1.65
 // stripes of the pitch, drawn in logo units so they sit inside the circle halves
 const lyOf = (y) => 272 + (y - CCY) / SF
 
@@ -64,7 +63,7 @@ return '<div class="t2vig" data-k="vig"></div><div class="t2in" data-k="cam">'+
 '<g data-k="logo" opacity="0"><g data-k="hl">'+stripes('t2dL','dl')+'<path d="'+LEFT+'" fill="url(#t2em)"/></g><g data-k="hr">'+stripes('t2dR','dr')+'<path d="'+RIGHT+'" fill="url(#t2em)"/></g>'+
 '<g clip-path="url(#t2lc)"><rect data-k="shine" x="-20" y="0" width="170" height="512" fill="url(#t2shine)" transform="skewX(-18)" opacity="0"/></g></g>'+
 '<g transform="translate('+WX+' '+WY+') scale('+WS+')">'+wp+'</g></svg></div>'}
-var el=document.getElementById('t2i');if(!el){delete d.dataset.t2intro;return}el.innerHTML=markup();
+var el=stageElement;el.innerHTML=markup();
 var q=function(n){return el.querySelector('[data-k="'+n+'"]')},qa=function(n){return Array.prototype.slice.call(el.querySelectorAll('[data-k="'+n+'"]'))};
 var set=function(e,o){if(e)for(var k in o)e.setAttribute(k,String(o[k]))};
 var stageSvg=q('stagesvg'),cam=q('cam'),vig=q('vig');
@@ -73,20 +72,17 @@ var vl=q('vl'),vr=q('vr'),ht=q('ht'),hb=q('hb'),st=q('st'),sb=q('sb'),sc=q('sc')
 var ring=q('ring'),gt=q('gt'),gbx=q('gbx'),pc=q('pc'),sweep=q('sweep');
 var logo=q('logo'),hl=q('hl'),hr=q('hr'),dl=q('dl'),dr_=q('dr'),shine=q('shine'),r1=q('r1'),r2=q('r2'),glow=q('glow');
 var pens=qa('pen'),wps=qa('wp');
-var raf=0,t0=0,ending=false,endAt=0;
-function end(){if(ending)return;ending=true;endAt=performance.now();try{sessionStorage.setItem('t2intro','1')}catch(e){}}
-function finish(){delete d.dataset.t2intro;cancelAnimationFrame(raf);window.removeEventListener('keydown',onKey);el.remove()}
-function onKey(e){if(e.key==='Escape')end()}
-window.addEventListener('keydown',onKey);
+let raf, firstFrame, fadeStart;
     const frame = (now) => {
-      if (!t0) t0 = now
-      const t = now - t0
+      firstFrame ??= now
+      const t = (now - firstFrame) * PLAYBACK_RATE
       const SW = t >= 2700
       const rise = seg(t, 0, 1000, out5)
       const m = seg(t, 950, 1050, io5)
       const circ = seg(t, 2000, 650, io5)
-      const fade = ending ? 1 - Math.min(1, (now - endAt) / FADE) : t > HOLD_END ? (() => { end(); return 1 })() : 1
-      el.style.opacity = String(fade)
+      if (t >= HOLD_END) fadeStart ??= now
+      const fade = fadeStart === undefined ? 1 : 1 - Math.min(1, (now - fadeStart) / FADE)
+      el.parentElement.style.opacity = String(fade)
       // camera push and vignette
       cam.style.transform = `scale(${1 + 0.07 * seg(t, 0, 2300) - 0.05 * seg(t, 2650, 1200, io3)})`
       vig.style.opacity = String(seg(t, 0, 800, out3))
@@ -138,8 +134,25 @@ window.addEventListener('keydown',onKey);
       set(glow, { opacity: seg(t, 3100, 700, io3) * (1 - seg(t, 4700, 450, io3)) })
       // wordmark pieces rise one by one
       wps.forEach((g, i) => { const w = seg(t, 3700 + i * 70, 450, out5); set(g, { opacity: w, transform: `translate(0 ${40 * (1 - w)})` }) })
-      if (ending && now - endAt >= FADE) { finish(); return }
-      raf = requestAnimationFrame(frame)
+      if (fade === 0) {
+        onFinish()
+        return
+      }
+      raf = requestAnimationFrame(draw)
     }
-raf=requestAnimationFrame(frame);el.onclick=end;
-})();
+
+function draw(now) {
+  try {
+    frame(now);
+  } catch {
+    onFinish();
+  }
+}
+
+raf = requestAnimationFrame(draw);
+return () => {
+  cancelAnimationFrame(raf);
+  el.parentElement.style.removeProperty('opacity');
+  el.replaceChildren();
+};
+}

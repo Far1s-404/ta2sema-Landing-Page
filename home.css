@@ -1,0 +1,175 @@
+.t2intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0d1011;
+  pointer-events: none;
+  --t2w: #fff;
+  --t2s: #bfc5c1;
+}
+
+.t2intro[hidden] { display: none; }
+
+:root[data-theme="light"] .t2intro {
+  background: #ecf3ef;
+  --t2w: #0c1713;
+  --t2s: #52625a;
+}
+
+.t2intro-stage, .t2vig {
+  position: absolute;
+  inset: 0;
+}
+
+.t2intro-stage, .t2in {
+  display: grid;
+  place-items: center;
+}
+
+.t2vig {
+  background: radial-gradient(ellipse at 50% 40%, #1e3c308c, transparent 62%);
+  opacity: 0;
+}
+
+:root[data-theme="light"] .t2vig { display: none; }
+
+.t2in svg {
+  grid-area: 1 / 1;
+  height: min(83vh, 620px);
+  width: auto;
+  max-width: 94vw;
+  overflow: visible;
+}
+
+.t2intro-skip {
+  position: absolute;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  pointer-events: auto;
+}
+
+.phones {
+  --depth-x: 0;
+  --depth-y: 0;
+}
+
+.scene {
+  transform: rotateX(calc(4deg - var(--depth-y) * 9deg)) rotateY(calc(-7deg + var(--depth-x) * 14deg));
+  transition: transform 220ms ease-out;
+}
+
+.pw {
+  transform-style: preserve-3d;
+}
+
+.pw::after {
+  content: "";
+  position: absolute;
+  inset: 1px -6px -5px 3px;
+  border-radius: 36px;
+  background: linear-gradient(130deg, #758881, #26362f 48%, #07100c 78%);
+  box-shadow: 0 0 0 1px #9bc9b254, 8px 15px 26px #0005;
+  transform: translateZ(-9px);
+  pointer-events: none;
+}
+
+.phone {
+  box-shadow: 0 0 0 1px #637b70, inset 0 1px 1px #d9f5e580;
+}
+
+.phones .scr {
+  --island-inset: 7px;
+  --island-height: clamp(13px, 8cqw, 19px);
+  padding-block-start: max(1.4em, calc(var(--island-inset) + var(--island-height) + 3px));
+}
+
+.phones .scr::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: var(--island-inset);
+  left: 50%;
+  width: 32%;
+  height: var(--island-height);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: radial-gradient(circle at calc(100% - 10px) 50%, #475c8a 0 1px, #1b2133 2px 3px, transparent 4px), #050507;
+  box-shadow: inset 0 1px 1px #ffffff20, 0 1px 2px #0004;
+  pointer-events: none;
+}
+
+.hero-court {
+  position: absolute;
+  inset: auto 3% 0;
+  height: clamp(110px, 25vw, 180px);
+  border: 1px solid #6adba570;
+  border-radius: 18px;
+  background: repeating-linear-gradient(90deg, #125d3e 0 12.5%, #176a47 12.5% 25%);
+  box-shadow: 0 5px 0 #104e34, 0 10px 0 #0a3323, 0 24px 38px #07191088;
+  transform: translateY(18%) translateZ(-110px) rotateX(58deg);
+  pointer-events: none;
+}
+
+.hero-court::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 2px solid #b7f5cef0;
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at center, #b7f5ce 0 2px, transparent 3px 23px, #b7f5cef0 24px 25px, transparent 26px),
+    linear-gradient(90deg, transparent calc(50% - 1px), #b7f5cef0 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+.depth-card {
+  --depth-x: 0;
+  --depth-y: 0;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--line), var(--bg) 45%), 0 12px 24px #0002;
+}
+
+.depth-card .ibox {
+  box-shadow: 0 3px 0 #0a553955, 0 8px 14px #0002;
+  transition: transform 220ms ease-out;
+}
+
+[data-home-reveal].has-revealed {
+  animation: home-reveal 420ms ease-out;
+}
+
+@keyframes home-reveal {
+  from { opacity: .55; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card.depth-card:hover, .steps li.depth-card:hover {
+    transform: perspective(700px) translateY(-5px) rotateX(calc(var(--depth-y) * -6deg)) rotateY(calc(var(--depth-x) * 7deg));
+  }
+
+  .depth-card:hover .ibox {
+    transform: translateZ(12px);
+  }
+}
+
+@media (max-width: 620px) {
+  .hero-court {
+    inset-inline: 3%;
+    height: 120px;
+    transform: translateY(26%) translateZ(-80px) rotateX(58deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene, .depth-card, .depth-card .ibox {
+    transition: none;
+  }
+
+  .scene { transform: rotateX(4deg) rotateY(-7deg); }
+  .card.depth-card:hover, .steps li.depth-card:hover { transform: none; }
+  [data-home-reveal].has-revealed { animation: none; }
+  .t2intro { display: none; }
+}
