@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["TEAMID.com.ta2sema.app"],
+        "components": [
+          { "/": "/join/*", "comment": "invite and kickoff links" },
+          { "/": "/invite/*", "comment": "friend referral links" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["TEAMID.com.ta2sema.app"]
+  }
+}
