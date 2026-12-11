@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join a kickoff on ta2sema | تقسيمة</title>
+<meta name="description" content="You have been invited to a football or padel kickoff on ta2sema. Join with your invite code.">
+<meta name="theme-color" content="#0d1512">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ta2sema | تقسيمة">
+<meta property="og:title" content="Join my kickoff on ta2sema">
+<meta property="og:description" content="Book football and padel pitches, join open kickoffs, and split into teams. Join with my invite code.">
+<meta property="og:image" content="https://ta2sema.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root{
+    --green:#1E8E4E; --green-soft:#2bbd68; --ink:#eaf3ed; --muted:#93a89c;
+    --bg:#0d1512; --card:#121d18; --line:#1f2f27;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:radial-gradient(1200px 600px at 50% -10%, #16301f 0%, var(--bg) 60%) no-repeat, var(--bg);
+    color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+    display:flex; align-items:center; justify-content:center; padding:24px; line-height:1.6;
+  }
+  .wrap{width:100%; max-width:430px}
+  .brand{display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:22px}
+  .mark{width:34px; height:34px; border-radius:50%; border:2px solid var(--green-soft); position:relative}
+  .mark:after{content:""; position:absolute; inset:0; margin:auto; width:2px; height:100%; background:var(--green-soft); opacity:.7}
+  .brand b{font-size:19px; letter-spacing:.4px}
+  .brand span{color:var(--muted); font-size:14px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 20px; text-align:center}
+  h1{font-size:20px; margin:0 0 6px; font-weight:800}
+  .sub{color:var(--muted); font-size:14px; margin:0 0 18px}
+  .code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:26px; letter-spacing:3px; font-weight:700;
+    background:#0a1310; border:1px dashed var(--green); color:var(--green-soft);
+    border-radius:14px; padding:14px 10px; margin:0 0 18px; word-break:break-all;
+  }
+  .btn{
+    display:block; width:100%; text-align:center; text-decoration:none; font-weight:800; font-size:16px;
+    padding:15px 16px; border-radius:14px; margin:0 0 10px; border:1px solid transparent;
+  }
+  .btn[hidden]{display:none}
+  .primary{background:var(--green); color:#fff}
+  .ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+  .soon{background:transparent; color:var(--muted); border:0; padding:2px 0; cursor:default; font-size:13px}
+  .row{display:flex; gap:10px; margin:0 0 10px}
+  .row .btn{margin:0}
+  .what{margin:20px 0 0; color:var(--muted); font-size:13.5px; text-align:start}
+  .what b{color:var(--ink)}
+  .foot{margin-top:18px; text-align:center; color:var(--muted); font-size:12px}
+  .foot a{color:var(--muted)}
+  .lang{position:fixed; top:14px; inset-inline-end:14px; background:transparent; border:1px solid var(--line);
+        color:var(--muted); border-radius:999px; padding:6px 12px; font-size:12px; cursor:pointer}
+</style>
+</head>
+<body>
+<button class="lang" id="langBtn" type="button">English</button>
+<div class="wrap">
+  <div class="brand"><div class="mark"></div><b>ta2sema</b><span id="brandAr">تقسيمة</span></div>
+
+  <div class="card">
+    <h1 id="h1">You are invited to a kickoff</h1>
+    <p class="sub" id="sub">Book a pitch, join an open match, and get split into teams.</p>
+
+    <div class="code" id="code">—</div>
+
+    <a class="btn primary" id="openApp" href="#">Open in the app</a>
+
+    <div class="row">
+      <a class="btn ghost" id="appStore" href="#" hidden>App Store</a>
+      <a class="btn ghost" id="playStore" href="#" hidden>Google Play</a>
+    </div>
+    <div class="soon" id="soonNote">The app is coming to the App Store and Google Play. If you already have it, open the invite above.</div>
+
+    <p class="what" id="what">
+      <b>ta2sema</b> books football and padel pitches in your city, lets you join a match on your own and get put on a
+      balanced team, keeps a wallet for refunds, and runs cups and a scoreboard.
+    </p>
+  </div>
+
+  <p class="foot"><a href="https://ta2sema.com/">ta2sema.com</a> · <a href="https://ta2sema.com/terms">Terms</a> ·
+    <a href="https://ta2sema.com/privacy">Privacy</a></p>
+</div>
+
+<script>
+(function () {
+  // Fill these two when the listings are live. Until then the buttons stay hidden.
+  var APP_STORE_URL = '';
+  var PLAY_STORE_URL = '';
+  var API = 'https://api.ta2sema.com';
+
+  var T = {
+    ar: {
+      h1: 'معزوم على ماتش على تقسيمة',
+      sub: 'احجز ملعب، انضم لماتش مفتوح، واتقسم على فريقين.',
+      invited: function (n) { return n + ' عزمك على ماتش على تقسيمة'; },
+      open: 'افتح في التطبيق',
+      soon: 'التطبيق لسه بينزل على App Store و Google Play. لو عندك التطبيق، افتح الدعوة من فوق.',
+      what: '<b>تقسيمة</b> بتحجز ملاعب كورة وبادل في مدينتك، وتخليك تنضم لماتش لوحدك وتتقسم على فريقين، وتحتفظ بمحفظة للاسترجاع، وفيها بطولات وعداد نتيجة.',
+      noCode: 'الدعوة محتاجة كود. اطلب من صاحبك يبعتلك اللينك تاني.',
+      lang: 'English'
+    },
+    en: {
+      h1: 'You are invited to a kickoff',
+      sub: 'Book a pitch, join an open match, and get split into teams.',
+      invited: function (n) { return n + ' invited you to a kickoff on ta2sema'; },
+      open: 'Open in the app',
+      soon: 'The app is coming to the App Store and Google Play. If you already have it, open the invite above.',
+      what: '<b>ta2sema</b> books football and padel pitches in your city, lets you join a match on your own and get put on a balanced team, keeps a wallet for refunds, and runs cups and a scoreboard.',
+      noCode: 'This invite needs a code. Ask your friend to send the link again.',
+      lang: 'العربية'
+    }
+  };
+
+  var params = new URLSearchParams(location.search);
+  var code = (params.get('c') || params.get('code') || '').trim();
+  if (!code) {
+    var parts = location.pathname.split('/').filter(Boolean);
+    var i = parts.indexOf('join');
+    if (i > -1 && parts[i + 1]) code = decodeURIComponent(parts[i + 1]);
+  }
+
+  var lang = 'en';
+  if (params.get('lang') === 'ar') lang = 'ar';
+  else if (params.get('lang') === 'en') lang = 'en';
+  else if ((navigator.language || '').toLowerCase().indexOf('ar') === 0) lang = 'ar';
+
+  function apply(l) {
+    var t = T[l];
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('h1').textContent = t.h1;
+    document.getElementById('sub').textContent = t.sub;
+    document.getElementById('openApp').textContent = t.open;
+    document.getElementById('soonNote').textContent = t.soon;
+    document.getElementById('what').innerHTML = t.what;
+    document.getElementById('langBtn').textContent = t.lang;
+    document.title = t.h1 + ' | ta2sema';
+  }
+
+  document.getElementById('code').textContent = code || '—';
+  apply(lang);
+  document.getElementById('langBtn').onclick = function () {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    apply(lang);
+    if (code) named(code);
+  };
+
+  if (code) {
+    document.getElementById('openApp').href = 'ta2sema://join/' + encodeURIComponent(code);
+    named(code);
+  } else {
+    document.getElementById('sub').textContent = T[lang].noCode;
+    document.getElementById('openApp').style.display = 'none';
+  }
+
+  if (APP_STORE_URL) { var a = document.getElementById('appStore'); a.href = APP_STORE_URL; a.hidden = false; }
+  if (PLAY_STORE_URL) { var p = document.getElementById('playStore'); p.href = PLAY_STORE_URL; p.hidden = false; }
+  if (APP_STORE_URL || PLAY_STORE_URL) document.getElementById('soonNote').hidden = true;
+
+  // Ask the API who sent it. If the request is blocked (no CORS) or slow, the page keeps the generic wording.
+  function named(c) {
+    try {
+      var ctl = new AbortController();
+      var timer = setTimeout(function () { ctl.abort(); }, 2500);
+      fetch(API + '/v1/invites/' + encodeURIComponent(c), { signal: ctl.signal })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          clearTimeout(timer);
+          if (!d || typeof d !== 'object') return;
+          var name = d.inviterName || d.inviter || d.name || d.playerName || d.hostName ||
+                     (d.user && (d.user.name || d.user.firstName)) || (d.host && d.host.name) || '';
+          if (typeof name === 'string' && name.trim()) {
+            document.getElementById('h1').textContent = T[lang].invited(name.trim());
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

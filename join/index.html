@@ -32,6 +32,10 @@
   .brand{display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:22px}
   .mark{width:34px; height:34px; border-radius:50%; border:2px solid var(--green-soft); position:relative}
   .mark:after{content:""; position:absolute; inset:0; margin:auto; width:2px; height:100%; background:var(--green-soft); opacity:.7}
+  /* real logo mark (same vector the site header uses); replaces the placeholder ring */
+  .brand .mark{border:0; border-radius:0; position:static; width:34px; height:34px; flex:none; display:block}
+  .brand .mark:after{content:none; display:none}
+  .brand .mark svg{display:block; width:34px; height:34px}
   .brand b{font-size:19px; letter-spacing:.4px}
   .brand span{color:var(--muted); font-size:14px}
   .card{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 20px; text-align:center}
@@ -63,7 +67,7 @@
 <body>
 <button class="lang" id="langBtn" type="button">English</button>
 <div class="wrap">
-  <div class="brand"><div class="mark"></div><b>ta2sema</b><span id="brandAr">تقسيمة</span></div>
+  <div class="brand"><div class="mark"><svg viewBox="76 92 360 360" aria-hidden="true"><defs><linearGradient id="t2sMarkGrad" gradientUnits="userSpaceOnUse" x1="106" y1="74" x2="406" y2="470"><stop offset="0" stop-color="#2AD579"/><stop offset=".52" stop-color="#18AD66"/><stop offset="1" stop-color="#097D50"/></linearGradient></defs><path d="M 242.00 106.65 A 150 150 0 1 0 242.00 405.35 L 242.00 304.08 A 35 35 0 0 1 242.00 239.92 Z" fill="url(#t2sMarkGrad)"/><path d="M 270.00 138.65 A 150 150 0 1 1 270.00 437.35 L 270.00 304.08 A 35 35 0 0 0 270.00 239.92 Z" fill="url(#t2sMarkGrad)"/></svg></div><b>ta2sema</b><span id="brandAr">تقسيمة</span></div>
 
   <div class="card">
     <h1 id="h1">You are invited to a kickoff</h1>
