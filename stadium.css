@@ -16,7 +16,7 @@ button,select{cursor:pointer}
 @keyframes assemble{from{transform:translateX(var(--from));opacity:0}}
 .stadium{isolation:isolate;background:#020708;color:white;position:relative;display:grid;grid-template-rows:1fr auto;min-height:max(690px,100svh);padding-top:95px;overflow:hidden}
 .scene,.scene img,.scene:after{position:absolute;inset:0;width:100%;height:100%}
-.scene{overflow:hidden;z-index:-1;animation:lights 4s ease-out infinite}
+.scene{overflow:hidden;z-index:-1;animation:lights 8s ease-out infinite}
 .scene img{object-fit:cover;object-position:25% 50%;animation:push 4.8s ease-in-out forwards}
 .court{position:absolute;inset:0;background:#020708;opacity:var(--mix,0);transition:opacity .45s}
 .scene .court img{right:auto;width:min(57%,110svh);object-position:50% 5%;mask-image:linear-gradient(to right,black 64%,transparent)}
@@ -28,7 +28,7 @@ button,select{cursor:pointer}
 }
 .scene:after{content:"";background:linear-gradient(transparent 72%,#010708cd),linear-gradient(90deg,transparent 36%,#02050877 67%)}
 html[dir=ltr] .scene{transform:scaleX(-1)}
-@keyframes lights{0%,7.8125%{opacity:.12}13.125%{opacity:.88}15%{opacity:.57}31.25%{opacity:1}87.5%{opacity:1;animation-timing-function:ease-in-out}100%{opacity:.12}}
+@keyframes lights{0%,3.90625%{opacity:.12}6.5625%{opacity:.88}7.5%{opacity:.57}15.625%{opacity:1}89.5%{opacity:1;animation-timing-function:ease-in-out}94.5%{opacity:.12}100%{opacity:.12}}
 @keyframes push{to{transform:scale(1.045)}}
 .kickoff,.deck{width:100%;align-self:center}
 .notice{font-weight:600;font-size:16px;gap:11px;color:#e2eee9}
