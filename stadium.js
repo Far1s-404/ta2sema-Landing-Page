@@ -38,7 +38,20 @@
   }
   new MutationObserver(localize).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
 
+  const features = document.querySelectorAll('.featureList button');
+  const samples = document.querySelectorAll('.sample');
+  features.forEach((button,index) => {
+    button.onclick = () => {
+      features.forEach((item,i) => {
+        item.setAttribute('aria-expanded',String(i === index));
+        document.getElementById(item.getAttribute('aria-controls')).hidden = i !== index;
+        samples[i].hidden = i !== index;
+      });
+    };
+  });
+
   function sport(next) {
+    $('.teamSize').textContent = next ? '3 / 4' : '9 / 10';
     padel = next;
     document.documentElement.dataset.sport = next ? 'padel' : 'football';
     scene.style.setProperty('--mix', next ? 1 : 0);

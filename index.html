@@ -37,7 +37,7 @@ try{var d=document.documentElement;d.classList.add('js');var l=localStorage.getI
      <div class="photo"></div>
      <label><span class="t-ar" lang="ar">الملعب</span><span class="t-en" lang="en">Venue</span><select id="place"></select></label>
      <label><span class="t-ar" lang="ar">اليوم</span><span class="t-en" lang="en">Day</span><select id="day"><option>النهارده</option><option>بكرة</option></select></label>
-     <fieldset><legend><span class="t-ar" lang="ar">ميعاد الماتش</span><span class="t-en" lang="en">Kickoff time</span></legend><div class="times" dir="ltr"><label><input required type="radio" name="hour" value="18:00"><span>18:00</span></label><label><input required type="radio" name="hour" value="20:00"><span>20:00</span></label><label><input required type="radio" name="hour" value="22:00"><span>22:00</span></label></div></fieldset>
+     <fieldset><legend><span class="t-ar" lang="ar">ميعاد الماتش</span><span class="t-en" lang="en">Match time</span></legend><div class="times" dir="ltr"><label><input required type="radio" name="hour" value="18:00"><span>18:00</span></label><label><input required type="radio" name="hour" value="20:00"><span>20:00</span></label><label><input required type="radio" name="hour" value="22:00"><span>22:00</span></label></div></fieldset>
      <button class="go"><span class="t-ar" lang="ar">أكد الحجز</span><span class="t-en" lang="en">Confirm booking</span></button>
     </form>
     <div id="receipt" hidden tabindex="-1">
@@ -49,11 +49,11 @@ try{var d=document.documentElement;d.classList.add('js');var l=localStorage.getI
 </section>
 <section id="perks" class="wrap">
  <h2><span class="t-ar" lang="ar">أكتر من حجز ملعب</span><span class="t-en" lang="en">More than a booking</span></h2>
- <div class="tiles">
-   <article><img loading="lazy" src="team.webp" alt=""><div><h3><span class="t-ar" lang="ar">ماتشات مفتوحة</span><span class="t-en" lang="en">Open matches</span></h3><p><span class="t-ar" lang="ar">ناقصك فريق؟ انضم لماتش قريب منك.</span><span class="t-en" lang="en">Join a nearby game that needs another player.</span></p></div></article>
-   <article><img loading="lazy" src="cup.webp" alt=""><div><h3><span class="t-ar" lang="ar">بطولات</span><span class="t-en" lang="en">Tournaments</span></h3><p><span class="t-ar" lang="ar">سجّل فريقك في بطولات الملاعب.</span><span class="t-en" lang="en">Enter your team in local tournaments.</span></p></div></article>
-   <article><img loading="lazy" src="pay.webp" alt=""><div><h3><span class="t-ar" lang="ar">دفع سهل</span><span class="t-en" lang="en">Easy payments</span></h3><p><span class="t-ar" lang="ar">ادفع من التطبيق وخد تأكيد على طول.</span><span class="t-en" lang="en">Pay in the app and get instant confirmation.</span></p></div></article>
- </div>
+ <div class="features">
+ <div class="featureList"><article><h3><button aria-expanded="true" aria-controls="info0"><b>01</b><span><span class="t-ar" lang="ar">ماتشات مفتوحة</span><span class="t-en" lang="en">Open matches</span></span><i aria-hidden="true"></i></button></h3><p id="info0" ><span class="t-ar" lang="ar">ناقصك فريق؟ انضم لماتش قريب منك.</span><span class="t-en" lang="en">Join a nearby game that needs another player.</span></p></article>
+<article><h3><button aria-expanded="false" aria-controls="info1"><b>02</b><span><span class="t-ar" lang="ar">بطولات</span><span class="t-en" lang="en">Tournaments</span></span><i aria-hidden="true"></i></button></h3><p id="info1" hidden><span class="t-ar" lang="ar">سجّل فريقك في بطولات الملاعب.</span><span class="t-en" lang="en">Enter your team in local tournaments.</span></p></article>
+<article><h3><button aria-expanded="false" aria-controls="info2"><b>03</b><span><span class="t-ar" lang="ar">دفع سهل</span><span class="t-en" lang="en">Easy payments</span></span><i aria-hidden="true"></i></button></h3><p id="info2" hidden><span class="t-ar" lang="ar">ادفع من التطبيق وخد تأكيد على طول.</span><span class="t-en" lang="en">Pay in the app and get instant confirmation.</span></p></article></div>
+<figure class="matchView" aria-hidden="true"><img loading="lazy" src="squad.webp" alt=""><img loading="lazy" src="doubles.webp" alt=""><div class="sample"><strong><span class="t-ar">ناقص لاعب</span><span class="t-en">One spot left</span></strong><bdi class="teamSize">9 / 10</bdi></div><div class="sample" hidden><strong><span class="t-ar">نصف النهائي</span><span class="t-en">Semi-finals</span></strong><svg width="80" height="38" viewBox="0 0 80 38" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h19v11H2m0 10h19v11H2M21 9h18v21H21m18-11h20"/><circle cx="66" cy="19" r="6"/></svg></div><div class="sample" hidden><strong><span class="t-ar">تم الدفع</span><span class="t-en">Payment confirmed</span></strong><b>✓</b></div></figure></div>
 </section>
 <div class="wrap contactGrid">
 
