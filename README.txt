@@ -18,3 +18,10 @@ Forward the original Host header. Apply per-client request limits at the proxy.
 The Node service also limits requests per direct connection address to 30 per minute.
 Restrict access to the database and its backups to the people who handle requests.
 No public route lists requests. Review the privacy notice and retention period before launch.
+
+With GitHub Pages, the public forms send to https://api.ta2sema.com/api/leads.
+Run the Node signup service alongside the existing API on a free loopback port.
+Route only /api/leads on api.ta2sema.com to that service. Keep other API routes
+pointed at the existing application. Forward OPTIONS and POST and disable caching
+for this route. The signup service handles CORS for ta2sema.com and www.ta2sema.com.
+Local previews continue posting to the local server.

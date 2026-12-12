@@ -64,8 +64,8 @@ try{var d=document.documentElement;d.classList.add('js');}catch(e){}
   <form method="post" action="/api/leads" data-kind="venue">
    <label><span class="t-ar" lang="ar">اسم الملعب والمنطقة</span><span class="t-en" lang="en">Venue name and area</span><input name="details" required dir="auto" maxlength="180" autocomplete="organization"></label>
    <label><span class="t-ar" lang="ar">رقم الموبايل</span><span class="t-en" lang="en">Phone number</span><input name="phone" type="tel" dir="ltr" placeholder="01X XXXX XXXX" required maxlength="26" autocomplete="tel"></label>
-   <button type="submit" class="go"><span class="t-ar" lang="ar">ابعت بيانات الملعب</span><span class="t-en" lang="en">Submit venue</span></button>
-   <div role="status" aria-live="polite"></div>
+   <button type="submit" class="go" disabled><span class="t-ar" lang="ar">ابعت بيانات الملعب</span><span class="t-en" lang="en">Submit venue</span></button>
+   <div role="status" aria-live="polite"><span class="t-ar" lang="ar">لو التسجيل ما فتحش، حدّث الصفحة وحاول تاني.</span><span class="t-en" lang="en">If the form stays disabled, reload the page and try again.</span></div>
   </form>
  </section>
  <section id="early">
@@ -73,8 +73,8 @@ try{var d=document.documentElement;d.classList.add('js');}catch(e){}
   <form method="post" action="/api/leads" data-kind="player">
    <label><span class="t-ar" lang="ar">اسمك</span><span class="t-en" lang="en">Your name</span><input name="details" required dir="auto" maxlength="80" autocomplete="name"></label>
    <label><span class="t-ar" lang="ar">رقم الموبايل</span><span class="t-en" lang="en">Phone number</span><input name="phone" type="tel" dir="ltr" placeholder="01X XXXX XXXX" required maxlength="26" autocomplete="tel"></label>
-   <button type="submit" class="go"><span class="t-ar" lang="ar">سجّلني</span><span class="t-en" lang="en">Join waitlist</span></button>
-   <div role="status" aria-live="polite"></div>
+   <button type="submit" class="go" disabled><span class="t-ar" lang="ar">سجّلني</span><span class="t-en" lang="en">Join waitlist</span></button>
+   <div role="status" aria-live="polite"><span class="t-ar" lang="ar">لو التسجيل ما فتحش، حدّث الصفحة وحاول تاني.</span><span class="t-en" lang="en">If the form stays disabled, reload the page and try again.</span></div>
   </form>
  </section>
 </div>
@@ -85,4 +85,4 @@ try{var d=document.documentElement;d.classList.add('js');}catch(e){}
 <details><summary><span class="t-ar" lang="ar">إزاي أضيف ملعبي؟</span><span class="t-en" lang="en">How do I list my venue?</span></summary><p><span class="t-ar" lang="ar">ابعت اسم الملعب والمنطقة ورقم موبايلك في نموذج أصحاب الملاعب. فريق تقسيمة هيتواصل معاك بخصوص إضافة ملعبك.</span><span class="t-en" lang="en">Submit your venue name, area and phone number in the venue form. The ta2sema team will contact you to discuss listing your venue.</span></p></details>
 <a class="inlineLink" href="./about.html"><span class="t-ar" lang="ar">اعرف أكتر عن تقسيمة</span><span class="t-en" lang="en">More about ta2sema</span></a></section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="yr">2026</span> ta2sema</span><nav><a href="./refunds.html"><span class="t-ar">الاسترجاع والإلغاء</span><span class="t-en">Refunds and cancellation</span></a><a href="./terms.html"><span class="t-ar">الشروط</span><span class="t-en">Terms</span></a><a href="./privacy.html"><span class="t-ar">الخصوصية</span><span class="t-en">Privacy</span></a><a href="./delete-account.html"><span class="t-ar">مسح الحساب</span><span class="t-en">Delete account</span></a><a href="./about.html"><span class="t-ar">عن تقسيمة</span><span class="t-en">About</span></a><a href="./contact.html"><span class="t-ar">تواصل معنا</span><span class="t-en">Contact</span></a></nav></div></footer><script src="./config.js"></script><script defer src="./intro.js"></script><script defer src="./intro-start.js"></script><script defer src="./lead-fields.js"></script><script defer src="./stadium.js"></script></body></html>
+<footer><div class="wrap foot"><span>© <span id="yr">2026</span> ta2sema</span><nav><a href="./refunds.html"><span class="t-ar">الاسترجاع والإلغاء</span><span class="t-en">Refunds and cancellation</span></a><a href="./terms.html"><span class="t-ar">الشروط</span><span class="t-en">Terms</span></a><a href="./privacy.html"><span class="t-ar">الخصوصية</span><span class="t-en">Privacy</span></a><a href="./delete-account.html"><span class="t-ar">مسح الحساب</span><span class="t-en">Delete account</span></a><a href="./about.html"><span class="t-ar">عن تقسيمة</span><span class="t-en">About</span></a><a href="./contact.html"><span class="t-ar">تواصل معنا</span><span class="t-en">Contact</span></a></nav></div></footer><script src="./config.js"></script><script defer src="./intro.js"></script><script defer src="./intro-start.js"></script><script defer src="./lead-fields.js"></script><script defer src="./lead-form.js"></script><script defer src="./stadium.js"></script></body></html>

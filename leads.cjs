@@ -21,6 +21,7 @@ if (process.argv[2] === 'list') {
   process.exit(0);
 }
 const add = db.prepare('INSERT INTO requests(kind,details,phone) VALUES(?,?,?) ON CONFLICT DO NOTHING');
+const allowedOrigins = new Set(['https://ta2sema.com', 'https://www.ta2sema.com']);
 const limits = new Map();
 setInterval(()=>limits.clear(),60000).unref();
 const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml',
@@ -34,9 +35,22 @@ const server = createServer(async (req,res) => {
       res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});
       res.end(JSON.stringify({saved:code === 200}));
     };
-    if (req.method !== 'POST') return reply(405);
+    const origin = req.headers.origin;
+    res.setHeader('Vary','Origin');
+    const sameOrigin = origin === 'http://'+req.headers.host || origin === 'https://'+req.headers.host;
+    if (origin && !allowedOrigins.has(origin) && !sameOrigin) return reply(403);
+    if (origin) res.setHeader('Access-Control-Allow-Origin',origin);
+    if (req.method === 'OPTIONS') {
+      if (!origin || req.headers['access-control-request-method'] !== 'POST') return reply(405);
+      res.setHeader('Access-Control-Allow-Methods','POST');
+      res.setHeader('Access-Control-Allow-Headers','Content-Type');
+      return res.writeHead(204).end();
+    }
+    if (req.method !== 'POST') {
+      res.setHeader('Allow','POST, OPTIONS');
+      return reply(405);
+    }
     if (req.headers['content-type']?.split(';')[0] !== 'application/json') return reply(415);
-    if (req.headers.origin && !['http://'+req.headers.host,'https://'+req.headers.host].includes(req.headers.origin)) return reply(403);
     const ip = req.socket.remoteAddress;
     const count = (limits.get(ip)||0)+1;
     limits.set(ip,count);
