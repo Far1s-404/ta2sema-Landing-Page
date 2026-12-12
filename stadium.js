@@ -38,20 +38,21 @@
   }
   new MutationObserver(localize).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
 
-  const features = document.querySelectorAll('.featureList button');
-  const samples = document.querySelectorAll('.sample');
-  features.forEach((button,index) => {
-    button.onclick = () => {
-      features.forEach((item,i) => {
-        item.setAttribute('aria-expanded',String(i === index));
-        document.getElementById(item.getAttribute('aria-controls')).hidden = i !== index;
-        samples[i].hidden = i !== index;
-      });
-    };
+  // Reuse the header geometry for a scalable, sport-specific tab icon.
+  const icon = document.createElement('link');
+  icon.rel = 'icon';
+  icon.type = 'image/svg+xml';
+  icon.sizes = 'any';
+  const icons = [null, ['#85d1ff','#4f98c3','#206e9c']].map(colors => {
+    const logo = $('.brand .mark').cloneNode(true);
+    if (colors) logo.querySelectorAll('stop').forEach((stop,i) => stop.setAttribute('stop-color', colors[i]));
+    return 'data:image/svg+xml,' + encodeURIComponent(new XMLSerializer().serializeToString(logo));
   });
+  document.querySelectorAll('link[rel="icon"]').forEach(link => link.remove());
+  document.head.append(icon);
 
   function sport(next) {
-    $('.teamSize').textContent = next ? '3 / 4' : '9 / 10';
+    icon.href = icons[Number(next)];
     padel = next;
     document.documentElement.dataset.sport = next ? 'padel' : 'football';
     scene.style.setProperty('--mix', next ? 1 : 0);
