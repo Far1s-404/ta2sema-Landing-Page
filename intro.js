@@ -1,5 +1,5 @@
 /* ta2sema intro. The homepage owns playback, dismissal and the time limit. */
-export function playIntro(stageElement, onFinish) {
+function playIntro(stageElement, onFinish) {
 const WHITE = '#FFFFFF'
 const T = 2.6, COURT_H = 360, PITCH_H = 278, Y0 = 20 + (COURT_H - PITCH_H) / 2
 const sq = PITCH_H / COURT_H

@@ -92,9 +92,13 @@ form .go,#receipt .go{width:100%;margin-top:18px;min-height:44px;font-size:16px}
 .contactGrid h2{font-size:clamp(27px,2.6vw,42px)}
 .contactGrid form{margin-top:auto}
 .contactGrid input{padding:13px;font-size:16px}
-.contactGrid small{margin-top:15px;color:var(--muted)}
-.draft button{margin-top:10px;color:var(--accent)}
-.draft textarea{height:110px}
+.contactGrid [role=status]:not(:empty){margin-top:14px;color:#ffad99}
+.contactGrid form.saved [role=status]{color:var(--accent);font-weight:600;font-size:19px}
+.contactGrid form.saved :is(label,button){display:none}
+.contactGrid button:disabled{opacity:.65;cursor:wait}
+.contactGrid label{margin-top:14px}
+
+
 @media(max-width:950px){
 .links{display:none}.actions{gap:9px}.go,.outline{font-size:15px;padding-inline:17px}
 }
@@ -146,3 +150,57 @@ html[data-sport=padel]{--mint:#4f98c3;--accent:#75c6f5;--accent2:#91d4fc}
  .tiles img{object-position:50% 30%}
  .tiles article div{background:linear-gradient(transparent,#010708ed 66%);padding-bottom:5%}
 }
+.t2intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0d1011;
+  pointer-events: auto;
+  --t2w: #fff;
+  --t2s: #bfc5c1;
+}
+
+.t2intro[hidden] { display: none; }
+
+:root[data-theme="light"] .t2intro {
+  background: #ecf3ef;
+  --t2w: #0c1713;
+  --t2s: #52625a;
+}
+
+.t2intro-stage, .t2vig {
+  position: absolute;
+  inset: 0;
+}
+
+.t2intro-stage, .t2in {
+  display: grid;
+  place-items: center;
+}
+
+.t2vig {
+  background: radial-gradient(ellipse at 50% 40%, #1e3c308c, transparent 62%);
+  opacity: 0;
+}
+
+:root[data-theme="light"] .t2vig { display: none; }
+
+.t2in svg {
+  grid-area: 1 / 1;
+  height: min(83vh, 620px);
+  width: auto;
+  max-width: 94vw;
+  overflow: visible;
+}
+
+.t2intro-skip {
+  position: absolute;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+  pointer-events: auto;
+}
+
+body:has(.t2intro:not([hidden])) :is(.scene,.scene img,.brand .mark path) { animation-play-state: paused; }
