@@ -14,6 +14,12 @@
     const root = document.documentElement;
     root.lang = tr('en','ar');
     root.dir = tr('rtl','ltr');
+    if (location.protocol !== 'file:') {
+      const target = new URL(ar() ? './' : './en.html', location.href);
+      target.hash = location.hash;
+      history.replaceState(null,'',target);
+      document.querySelector('link[rel=canonical]').href = 'https://ta2sema.com/' + (ar() ? '' : 'en.html');
+    }
     try { localStorage.setItem('t2s-lang',root.lang); } catch {}
   };
   function venuePhoto() {
@@ -102,32 +108,46 @@
   }
   $('#receipt button').onclick = () => { reset(); $('#game button').focus(); };
 
-  // Static hosting. Only a visitor sending the draft delivers the request.
   document.querySelectorAll('.contactGrid form').forEach(form => {
-    const email = window.T2S.email;
-    const draft = form.querySelector('.draft');
-    const field = form.querySelector('input');
-    const message = draft.querySelector('textarea');
-    field.oninput = () => {draft.hidden = true;};
-    form.onsubmit = event => {
+    const button = form.querySelector('button');
+    const status = form.querySelector('[role=status]');
+    const kind = form.dataset.kind;
+    const player = kind === 'player';
+    form.oninput = () => { if (!button.disabled) status.textContent = ''; };
+    form.onsubmit = async event => {
       event.preventDefault();
-      const early = form.closest('section').id === 'early';
-      const title = early ? 'ta2sema | Early access' : 'ta2sema | Venue partnership';
-      const body = (early
-        ? tr('بلغوني لما تطبيق تقسيمة ينزل على البريد ده','Please email me when ta2sema launches')
-        : tr('مهتم بإضافة ملعبي لتقسيمة','I’d like to list my venue on ta2sema')) + '\n' + field.value.trim();
-      message.value = title + '\n' + body;
-      draft.querySelector('bdi').textContent = email;
-      draft.hidden = false;
-      location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-    };
-    draft.querySelector('button').onclick = async event => {
-      const button = event.currentTarget;
+      if (button.disabled || form.classList.contains('saved')) return;
+      const lead = normalizeLead({ kind, ...Object.fromEntries(new FormData(form)) });
+      if (!lead) {
+        const badName = !/\p{L}/u.test(form.elements.details.value);
+        status.textContent = badName ? tr('اكتب الاسم من فضلك.','Please enter a name.')
+          : tr('اكتب رقم موبايل مصري صحيح أو رقم دولي بكود البلد.','Enter an Egyptian mobile number or include your country code.');
+        form.elements[badName ? 'details' : 'phone'].focus();
+        return;
+      }
+      if (location.protocol === 'file:') {
+        status.textContent = tr('للتسجيل افتح الموقع من السيرفر.','Open the server preview to submit this form.');
+        return;
+      }
+      button.disabled = true;
+      for (const input of form.querySelectorAll('input')) input.readOnly = true;
+      status.textContent = tr('بنسجّل بياناتك…','Saving…');
       try {
-        await navigator.clipboard.writeText(message.value);
-        button.textContent = tr('تم النسخ','Copied');
-        setTimeout(() => button.textContent = tr('انسخ الرسالة','Copy message'),1600);
-      } catch { message.select(); }
+        const response = await fetch(form.action, {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify(lead), signal: AbortSignal.timeout(12000), redirect: 'error'
+        });
+        if (!response.ok || (await response.json()).saved !== true) throw Error('Unconfirmed');
+        form.reset();
+        form.classList.add('saved');
+        status.textContent = player ? tr('✓ سجّلناك في قائمة الانتظار.','✓ You’re on the waitlist.')
+          : tr('✓ استلمنا بيانات ملعبك.','✓ We received your venue details.');
+      } catch {
+        status.textContent = tr('مقدرناش نأكد التسجيل. جرّب تاني بعد شوية.','Couldn’t confirm your request. Please try again shortly.');
+      } finally {
+        button.disabled = false;
+        for (const input of form.querySelectorAll('input')) input.readOnly = false;
+      }
     };
   });
 })();

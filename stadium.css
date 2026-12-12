@@ -204,3 +204,10 @@ html[data-sport=padel]{--mint:#4f98c3;--accent:#75c6f5;--accent2:#91d4fc}
 }
 
 body:has(.t2intro:not([hidden])) :is(.scene,.scene img,.brand .mark path) { animation-play-state: paused; }
+
+#questions{padding-bottom:76px}
+#questions h2{font-size:clamp(28px,3vw,46px);margin-bottom:24px}
+#questions details{border-top:1px solid var(--line)}
+#questions summary{cursor:pointer;font-size:19px;font-weight:600;padding:18px 0}
+#questions summary::marker{color:var(--accent)}
+#questions p{max-width:72ch;margin-bottom:20px;color:#bdc9d0}
